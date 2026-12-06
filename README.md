@@ -16,7 +16,7 @@ A gateway between AI agents and MCP servers. It pins reviewed tool manifests, bl
 
 [Measured on MCPTox](https://github.com/danieloza/mcp-security-gateway#measured-on-mcptox) by replaying recorded responses from 27 model runs. Screening quarantined 49.1% of poisoned tools and 0 of 362 legitimate tools on clean servers. On 22 held-out servers, per-tool rules reduced the estimated attack success rate by a median 18.2% relative to the same gateway without those rules. The median benign-response block rate was 1.1%.
 
-314 tests, plus 294 in the benchmark harness · guards checked by mutation testing · tested against a deliberately malicious MCP server · [live sandbox](https://mcp-security-gateway-sandbox.onrender.com/dashboard) · [write-up](https://dev.to/danieloza/your-mcp-server-can-change-its-tools-after-you-review-them-2kpm) · [v0.5.0](https://github.com/danieloza/mcp-security-gateway/releases/tag/v0.5.0)
+314 tests, plus 294 in the benchmark harness · guards checked by mutation testing · tested against a deliberately malicious MCP server · [live sandbox](https://mcp-security-gateway-sandbox.onrender.com/dashboard) · [write-up](https://dev.to/danieloza/your-mcp-server-can-change-its-tools-after-you-review-them-2kpm) · [MCPTox write-up](https://dev.to/danieloza/i-replayed-29907-tool-poisoning-responses-through-my-mcp-gateway-twice-576e) · [v0.5.0](https://github.com/danieloza/mcp-security-gateway/releases/tag/v0.5.0)
 
 ### [MeshKeep](https://github.com/danieloza/meshkeep)
 
