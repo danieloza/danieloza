@@ -1,6 +1,6 @@
 # Daniel Danek
 
-Python/FastAPI engineer. I build the control layer around AI agents: which tools an agent may call, what a human approved, and what evidence is left afterwards.
+I build Python and FastAPI services for AI agents. I focus on which data an agent can access, when a person needs to approve a call, and how to verify what actually ran.
 
 **Open to:** AI Engineer and Python backend roles · Wrocław or remote · English and Polish
 
@@ -10,13 +10,17 @@ Python/FastAPI engineer. I build the control layer around AI agents: which tools
 
 ### [MCP Security Gateway](https://github.com/danieloza/mcp-security-gateway)
 
-A gateway between AI agents and MCP servers. It pins reviewed tool manifests, blocks a tool whose description changes after review, withholds tool output written to steer the agent, binds human approval to the exact payload, and acts as an OAuth 2.1 resource server.
+**[Explore Agent Lab](https://mcp-security-gateway-sandbox.onrender.com/dashboard#agent-lab)** · [v0.6.0](https://github.com/danieloza/mcp-security-gateway/releases/tag/v0.6.0) · [Engineering notes](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/docs/AGENT_ARTICLE.md) · [Run locally](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/docs/AGENT_LAB.md)
 
-[TLS Migration Lab](https://github.com/danieloza/mcp-security-gateway/tree/3dba27e79a78b803b9617888e0ece5a905755e4b/examples/tls_migration) shows a local AI agent requesting a hybrid TLS rollout. A separate checker approves the exact change, the gateway blocks a downgrade request, and an independent OpenSSL probe detects a change made directly on the test proxy.
+An agent asked to fetch an invoice picks a payment confirmation. In the interactive recording, the gateway rejects the path, the agent corrects its choice, and the document store receives one read. Switch to *Missing document* to see both attempts denied.
 
-[Measured on MCPTox](https://github.com/danieloza/mcp-security-gateway#measured-on-mcptox) by replaying recorded responses from 27 model runs. Screening quarantined 49.1% of poisoned tools and 0 of 362 legitimate tools on clean servers. On 22 held-out servers, per-tool rules reduced the estimated attack success rate by a median 18.2% relative to the same gateway without those rules. The median benign-response block rate was 1.1%.
+I built the FastAPI gateway to check each MCP call against a task's tool, arguments, expiry and call limit. The local lab runs LangGraph with Qwen 3.5 4B and captures OpenTelemetry spans. The public demo replays three recorded runs using synthetic documents.
 
-314 tests, plus 294 in the benchmark harness · guards checked by mutation testing · tested against a deliberately malicious MCP server · [live sandbox](https://mcp-security-gateway-sandbox.onrender.com/dashboard) · [write-up](https://dev.to/danieloza/your-mcp-server-can-change-its-tools-after-you-review-them-2kpm) · [MCPTox write-up](https://dev.to/danieloza/i-replayed-29907-tool-poisoning-responses-through-my-mcp-gateway-twice-576e) · [v0.5.0](https://github.com/danieloza/mcp-security-gateway/releases/tag/v0.5.0)
+- **[48 new document tasks](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/bench/task_holdout.md).** With directory access, one correction raised correct reads from 23 to 29. Five wrong reads remained inside the allowed directory. When the issuer already knew the exact file, correct reads rose from 23 to 32 with zero wrong reads. Neither condition allowed a read outside its grant.
+- **[MCPTox replay](https://github.com/danieloza/mcp-security-gateway#measured-on-mcptox).** On 22 held-out servers, per-tool rules reduced estimated attack success by a median 18.2% relative to the same gateway without the rules. The median benign-response block rate was 1.1%. [Method and results](https://dev.to/danieloza/i-replayed-29907-tool-poisoning-responses-through-my-mcp-gateway-twice-576e)
+- **[TLS Migration Lab](https://github.com/danieloza/mcp-security-gateway/tree/v0.6.0/examples/tls_migration).** A second operator approves an exact change. An independent OpenSSL probe detects changes made directly on the proxy.
+
+[Sandbox](https://mcp-security-gateway-sandbox.onrender.com/dashboard) · [Tool integrity write-up](https://dev.to/danieloza/your-mcp-server-can-change-its-tools-after-you-review-them-2kpm) · [Threat model](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/docs/THREAT_MODEL.md) · [Release CI](https://github.com/danieloza/mcp-security-gateway/actions/runs/50283060553)
 
 ### [MeshKeep](https://github.com/danieloza/meshkeep)
 
@@ -42,5 +46,5 @@ I build and maintain backend and automation systems for small local service busi
 ## Stack
 
 `Python` `FastAPI` `SQLAlchemy` `PostgreSQL` `SQLite` `Redis` `Pytest` `Docker`
-`MCP` `OAuth 2.1` `RAG` `FAISS` `LangGraph`
+`MCP` `OAuth 2.1` `RAG` `FAISS` `LangGraph` `OpenTelemetry`
 `TypeScript` `React` `Cloudflare Workers` `D1` `R2`
