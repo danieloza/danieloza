@@ -1,22 +1,29 @@
 # Daniel Danek
 
-I build Python and FastAPI services for AI agents. I focus on which data an agent can access, when a person needs to approve a call, and how to verify what actually ran.
+**AI Engineer | Agentic AI & Python Backend**
 
-**Open to:** AI Engineer and Python backend roles · Wrocław or remote · English and Polish
+I build Python backends for AI agents. I focus on which tools an agent can call, what arguments it can pass and how to verify what actually ran.
 
-[Portfolio](https://danieloza.github.io/daniel-danek-portfolio/) · [LinkedIn](https://www.linkedin.com/in/daniel-danek-aa3853231/) · [Email](mailto:kontakt.danieldanek@gmail.com)
+[Portfolio in English](https://danieloza.github.io/daniel-danek-portfolio/en.html) · [Po polsku](https://danieloza.github.io/daniel-danek-portfolio/) · [LinkedIn](https://www.linkedin.com/in/daniel-danek-aa3853231/) · [Email](mailto:kontakt.danieldanek@gmail.com)
 
-## Start here
+Based in Wrocław, Poland. I prefer fully remote roles and am open to hybrid B2B contracts.
+
+## Client work
+
+- **Document processing on Azure.** I built Python and JavaScript components to validate PDF and Excel data and route exceptions for human review. I also helped with a client deployment, investigating the managed identity permissions AKS needed to pull images from Azure Container Registry.
+- **Business automation.** I built a booking app for a local salon and Telegram bots for invoice capture and daily revenue reports. For other local businesses, I connect FastAPI services to external APIs and databases.
+
+## Independent open-source projects
 
 ### [MCP Security Gateway](https://github.com/danieloza/mcp-security-gateway)
 
 **[Explore Agent Lab](https://mcp-security-gateway-sandbox.onrender.com/dashboard#agent-lab)** · [v0.6.0](https://github.com/danieloza/mcp-security-gateway/releases/tag/v0.6.0) · [Engineering notes](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/docs/AGENT_ARTICLE.md) · [Run locally](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/docs/AGENT_LAB.md)
 
-An agent asked to fetch an invoice picks a payment confirmation. In the interactive recording, the gateway rejects the path, the agent corrects its choice, and the document store receives one read. Switch to *Missing document* to see both attempts denied.
+Can an agent open the wrong file without breaking a permission rule? In 48 synthetic document tasks, **one retry after a denial raised correct reads from 23 to 29** under the same directory permissions. Five wrong reads remained. All five files were inside the allowed directory.
 
-I built the FastAPI gateway to check each MCP call against a task's tool, arguments, expiry and call limit. The local lab runs LangGraph with Qwen 3.5 4B and captures OpenTelemetry spans. The public demo replays three recorded runs using synthetic documents.
+I built a FastAPI gateway that checks each MCP call against the task’s allowed tools, arguments, expiry and call limit. The local lab runs LangGraph with Qwen 3.5 4B and captures OpenTelemetry traces. The public demo replays three recorded runs. Try *Missing document* to see both attempts denied.
 
-- **[48 new document tasks](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/bench/task_holdout.md).** With directory access, one correction raised correct reads from 23 to 29. Five wrong reads remained inside the allowed directory. When the issuer already knew the exact file, correct reads rose from 23 to 32 with zero wrong reads. Neither condition allowed a read outside its grant.
+- **[48-task evaluation](https://github.com/danieloza/mcp-security-gateway/blob/v0.6.0/bench/task_holdout.md).** In a separate condition, the issuer already knew the exact file and limited access to it. One retry raised correct reads from 23 to 32, with zero wrong reads. Neither condition allowed a read outside its grant.
 - **[MCPTox replay](https://github.com/danieloza/mcp-security-gateway#measured-on-mcptox).** On 22 held-out servers, per-tool rules reduced estimated attack success by a median 18.2% relative to the same gateway without the rules. The median benign-response block rate was 1.1%. [Method and results](https://dev.to/danieloza/i-replayed-29907-tool-poisoning-responses-through-my-mcp-gateway-twice-576e)
 - **[TLS Migration Lab](https://github.com/danieloza/mcp-security-gateway/tree/v0.6.0/examples/tls_migration).** A second operator approves an exact change. An independent OpenSSL probe detects changes made directly on the proxy.
 
@@ -30,21 +37,17 @@ API tests against the built Worker and a migrated database · CI and secret scan
 
 ### [Regulated AI Agent Platform](https://github.com/danieloza/regulated-ai-agent-platform)
 
-An AI assistant backend designed around regulated-environment constraints: source-bound RAG with citations, scoped tools, policy checks, human approvals, audit export, and Redis rate limits, with Docker Compose and Kubernetes manifests.
+I built a FastAPI service that retrieves documents, cites its sources and checks permissions before using tools. Sensitive actions require human approval. The repository includes Docker Compose and Kubernetes manifests.
 
 Prompt-injection and secret-exfiltration evals enforced by pytest in CI · supply-chain workflow · [video walkthrough](https://danieloza.github.io/regulated-ai-agent-platform/media/regulated-ai-workflow-explainer.mp4)
 
-## Also here
+## More Python work
 
-- [Danex RAG Service](https://github.com/danieloza/danex-rag-service): hybrid retrieval API (lexical, semantic, and SQL-backed answers). It runs as the real MCP server behind the gateway's live sandbox.
-- [AGIP](https://github.com/danieloza/agentic-governance-intelligence-platform): an earlier, broader agent-governance platform. Its [lineage](https://github.com/danieloza/agentic-governance-intelligence-platform#lineage) shows how the smaller prototypes from March to May 2026 fed into it.
+- [Danex RAG Service](https://github.com/danieloza/danex-rag-service) combines lexical, semantic and SQL retrieval. It serves the gateway sandbox as an MCP server.
+- [AGIP](https://github.com/danieloza/agentic-governance-intelligence-platform) brings together earlier experiments in agent governance. Its [project history](https://github.com/danieloza/agentic-governance-intelligence-platform#lineage) traces how the prototypes evolved.
 
-## Outside open source
+## Tools I use
 
-I build and maintain backend and automation systems for small local service businesses, used in their daily operations: appointments, invoices, daily revenue, reports, Telegram-based operations, CSV and PDF exports, backups, and OCR-assisted document handling. The code is private; I am happy to walk through the architecture in an interview.
-
-## Stack
-
-`Python` `FastAPI` `SQLAlchemy` `PostgreSQL` `SQLite` `Redis` `Pytest` `Docker`
-`MCP` `OAuth 2.1` `RAG` `FAISS` `LangGraph` `OpenTelemetry`
-`TypeScript` `React` `Cloudflare Workers` `D1` `R2`
+- **Backend** · Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, Redis, pytest
+- **AI agents** · LangGraph, MCP, RAG, Azure OpenAI, Azure AI Search
+- **Deployment and observability** · Docker, Azure Kubernetes Service, Azure Container Registry, GitHub Actions, OpenTelemetry
