@@ -8,8 +8,10 @@ I build Python backends for AI agents. I focus on which tools an agent can call,
 
 Based in Wrocław, Poland. I prefer fully remote roles and am open to hybrid B2B contracts.
 
-## Client work
+## Engineering experience
 
+- **Co-founder & CTO at DANIELOZA.AI.** I helped build a B2B platform for voicebots and chatbots. I also contributed to algorithm development.
+- **Telecommunications.** I wrote low-level C++ code, worked on computer vision projects and optimized algorithms. I also built Telegram chatbots and wrote backend code.
 - **Document processing on Azure.** I built Python and JavaScript components to validate PDF and Excel data and route exceptions for human review. I also helped with a client deployment, investigating the managed identity permissions AKS needed to pull images from Azure Container Registry.
 - **Business automation.** I built a booking app for a local salon and Telegram bots for invoice capture and daily revenue reports. For other local businesses, I connect FastAPI services to external APIs and databases.
 
